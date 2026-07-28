@@ -1,5 +1,5 @@
 use crate::employee::*;
-use std::fs::File;
+use std::fs::{File, OpenOptions};
 use std::io::{BufRead, BufReader, BufWriter, Write};
 
 pub fn save_db(employees: Vec<Employee>) -> std::io::Result<()> {
@@ -9,14 +9,22 @@ pub fn save_db(employees: Vec<Employee>) -> std::io::Result<()> {
         writeln!(
             writer,
             "{:05},{:^30},{:^2},{:^20},{:^8.2}",
-            employee.id, employee.name, employee.age, employee.department, employee.salary
+            employee.id,
+            employee.name.to_lowercase(),
+            employee.age,
+            employee.department.to_lowercase(),
+            employee.salary
         )?;
     }
     Ok(())
 }
 
 pub fn load_db() -> std::io::Result<Vec<Employee>> {
-    let file = File::open("employees.txt")?;
+    let file = OpenOptions::new()
+        .read(true)
+        .create(true)
+        .write(true)
+        .open("employees.txt")?;
     let reader = BufReader::new(file);
 
     let mut employees: Vec<Employee> = Vec::new();

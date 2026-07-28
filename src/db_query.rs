@@ -1,10 +1,9 @@
 use crate::cruds::*;
-use crate::employee;
 use crate::employee::*;
 use crate::parsing::*;
 
 pub fn execute_command(command: &str, employees: &mut Vec<Employee>) {
-    let employees_tmp = employees.clone();
+    let mut employees_tmp = employees.clone();
     let command_tmp: Vec<&str> = command.trim().split(" ").collect();
     match fetch_command(command_tmp) {
         Command::Insert(name, age, department, salary) => {

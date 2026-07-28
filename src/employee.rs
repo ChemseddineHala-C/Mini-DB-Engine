@@ -14,8 +14,8 @@ pub enum Search {
     Id(i32),
     Name(String),
     Department(String),
-    // Age(Cmp<u8>),
-    // Salary(Cmp<f64>),
+    Age(String, u8),
+    Salary(String, f64),
     None,
 }
 
@@ -36,14 +36,8 @@ pub enum SortedType {
 
 pub enum Command {
     Insert(String, u8, String, f64),
-    Update(
-        usize,
-        Option<String>,
-        Option<u8>,
-        Option<String>,
-        Option<f64>,
-    ),
-    Delete(usize),
+    Update(i32, Option<String>, Option<u8>, Option<String>, Option<f64>),
+    Delete(i32),
     List(Search, SortBy, SortedType),
     None,
 }

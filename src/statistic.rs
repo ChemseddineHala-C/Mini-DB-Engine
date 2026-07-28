@@ -1,4 +1,4 @@
-use crate::employee::{self, Employee};
+use crate::employee::Employee;
 use ordered_float::OrderedFloat;
 
 pub fn count_employees(employees: &Vec<Employee>) -> usize {

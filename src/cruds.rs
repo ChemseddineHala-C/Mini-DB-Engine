@@ -22,22 +22,24 @@ pub fn add_employee(
 
 // Update an employee's information
 pub fn update_employee(
-    index: usize,
+    id: i32,
     updated_employee: (Option<String>, Option<u8>, Option<String>, Option<f64>),
     employees: &mut Vec<Employee>,
 ) {
-    if let Some(employee) = employees.get_mut(index - 1) {
-        if let Some(name) = updated_employee.0 {
-            employee.name = name;
-        };
-        if let Some(age) = updated_employee.1 {
-            employee.age = age;
-        };
-        if let Some(department) = updated_employee.2 {
-            employee.department = department;
-        };
-        if let Some(salary) = updated_employee.3 {
-            employee.salary = salary;
+    if let Some(index) = find_index_by_id(employees, id) {
+        if let Some(employee) = employees.get_mut(index) {
+            if let Some(name) = updated_employee.0 {
+                employee.name = name;
+            };
+            if let Some(age) = updated_employee.1 {
+                employee.age = age;
+            };
+            if let Some(department) = updated_employee.2 {
+                employee.department = department;
+            };
+            if let Some(salary) = updated_employee.3 {
+                employee.salary = salary;
+            }
         }
     } else {
         println!("Employee not found")
@@ -45,8 +47,8 @@ pub fn update_employee(
 }
 
 // Delete an employee
-pub fn delete_employee(index: usize, employees: &mut Vec<Employee>) {
-    if index < employees.len() {
+pub fn delete_employee(id: i32, employees: &mut Vec<Employee>) {
+    if let Some(index) = find_index_by_id(employees, id) {
         let _ = employees.remove(index);
     } else {
         println!("Employee not found")
@@ -56,6 +58,96 @@ pub fn delete_employee(index: usize, employees: &mut Vec<Employee>) {
 // List employee with filter (by id, name, department) ... you can add for salary and age
 pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
     match type_search {
+        Search::Age(operator, value) => match operator.as_str() {
+            "=" => {
+                let result = employees
+                    .iter()
+                    .filter(|x| x.age == value)
+                    .cloned()
+                    .collect::<Vec<Employee>>();
+                list_all(&result);
+            }
+            ">" => {
+                let result = employees
+                    .iter()
+                    .filter(|x| x.age > value)
+                    .cloned()
+                    .collect::<Vec<Employee>>();
+                list_all(&result);
+            }
+            "<" => {
+                let result = employees
+                    .iter()
+                    .filter(|x| x.age < value)
+                    .cloned()
+                    .collect::<Vec<Employee>>();
+                list_all(&result);
+            }
+            ">=" => {
+                let result = employees
+                    .iter()
+                    .filter(|x| x.age >= value)
+                    .cloned()
+                    .collect::<Vec<Employee>>();
+                list_all(&result);
+            }
+            "<=" => {
+                let result = employees
+                    .iter()
+                    .filter(|x| x.age <= value)
+                    .cloned()
+                    .collect::<Vec<Employee>>();
+                list_all(&result);
+            }
+            _ => {
+                println!("Invalid operator");
+            }
+        },
+        Search::Salary(operator, value) => match operator.as_str() {
+            "=" => {
+                let result = employees
+                    .iter()
+                    .filter(|x| x.salary == value)
+                    .cloned()
+                    .collect::<Vec<Employee>>();
+                list_all(&result);
+            }
+            ">" => {
+                let result = employees
+                    .iter()
+                    .filter(|x| x.salary > value)
+                    .cloned()
+                    .collect::<Vec<Employee>>();
+                list_all(&result);
+            }
+            "<" => {
+                let result = employees
+                    .iter()
+                    .filter(|x| x.salary < value)
+                    .cloned()
+                    .collect::<Vec<Employee>>();
+                list_all(&result);
+            }
+            ">=" => {
+                let result = employees
+                    .iter()
+                    .filter(|x| x.salary >= value)
+                    .cloned()
+                    .collect::<Vec<Employee>>();
+                list_all(&result);
+            }
+            "<=" => {
+                let result = employees
+                    .iter()
+                    .filter(|x| x.salary <= value)
+                    .cloned()
+                    .collect::<Vec<Employee>>();
+                list_all(&result);
+            }
+            _ => {
+                println!("Invalid operator");
+            }
+        },
         Search::Id(id) => {
             let result = employees
                 .iter()
@@ -195,4 +287,9 @@ pub fn is_sorted(
         },
         SortBy::None => employees,
     }
+}
+
+// find index
+fn find_index_by_id(employees: &Vec<Employee>, target: i32) -> Option<usize> {
+    employees.iter().position(|x| x.id == target)
 }
