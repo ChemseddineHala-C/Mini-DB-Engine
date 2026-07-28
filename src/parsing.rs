@@ -60,57 +60,34 @@ fn parsing(args: Vec<&str>, command: &str) -> Command {
             }
         }
         "list" => {
-            let mut search = Search::None;
+            let mut filters: Vec<Search> = Vec::new();
             let mut sort_by = SortBy::None;
             let mut sorted_type = SortedType::None;
             if args.len() == 2 {
-                Command::List(Search::None, SortBy::None, SortedType::None)
+                Command::List(filters, SortBy::None, SortedType::None)
             } else if args.len() >= 2 {
                 let values: Vec<&str> = args[2].split(",").collect();
                 if values.len() == 5 {
-                    if !values[0].is_empty()
-                        && values[1].is_empty()
-                        && values[2].is_empty()
-                        && values[3].is_empty()
-                        && values[4].is_empty()
-                    {
-                        search = Search::Id(values[0].trim().parse().expect("Parsing failed"))
+                    if !values[0].is_empty() {
+                        filters.push(Search::Id(
+                            values[0].trim().parse().expect("Parsing failed"),
+                        ));
                     };
-                    if values[0].is_empty()
-                        && !values[1].is_empty()
-                        && values[2].is_empty()
-                        && values[3].is_empty()
-                        && values[4].is_empty()
-                    {
-                        search = Search::Name(values[1].trim().to_string())
+                    if !values[1].is_empty() {
+                        filters.push(Search::Name(values[1].trim().to_string()));
                     };
-                    if values[0].is_empty()
-                        && values[1].is_empty()
-                        && !values[2].is_empty()
-                        && values[3].is_empty()
-                        && values[4].is_empty()
-                    {
-                        search = Search::Department(values[2].trim().to_string())
+                    if !values[2].is_empty() {
+                        filters.push(Search::Department(values[2].trim().to_string()))
                     };
-                    if values[0].is_empty()
-                        && values[1].is_empty()
-                        && values[2].is_empty()
-                        && !values[3].is_empty()
-                        && values[4].is_empty()
-                    {
+                    if !values[3].is_empty() {
                         let operands: Vec<&str> = values[3].split("|").collect();
                         let value = operands[1].trim().parse().expect("Parsing failed");
-                        search = Search::Age(operands[0].trim().to_string(), value)
+                        filters.push(Search::Age(operands[0].trim().to_string(), value));
                     }
-                    if values[0].is_empty()
-                        && values[1].is_empty()
-                        && values[2].is_empty()
-                        && values[3].is_empty()
-                        && !values[4].is_empty()
-                    {
+                    if !values[4].is_empty() {
                         let operands: Vec<&str> = values[4].split("|").collect();
                         let value = operands[1].trim().parse().expect("Parsing failed");
-                        search = Search::Age(operands[0].trim().to_string(), value)
+                        filters.push(Search::Salary(operands[0].trim().to_string(), value));
                     }
                 }
                 if args.len() > 3 {
@@ -137,11 +114,14 @@ fn parsing(args: Vec<&str>, command: &str) -> Command {
                         SortedType::None
                     };
                 }
-                Command::List(search, sort_by, sorted_type)
+                Command::List(filters, sort_by, sorted_type)
             } else {
                 Command::None
             }
         }
+        "count" => Command::Count,
+        "average_salary" => Command::Average,
+        "highest_lowest" => Command::HighestLowestSalary,
         _ => Command::None,
     }
 }
@@ -163,7 +143,13 @@ pub fn fetch_command(command: Vec<&str>) -> Command {
 
 fn is_valid_command(command: &str) -> (bool, &str) {
     (
-        command == "insert" || command == "delete" || command == "update" || command == "list",
+        command == "insert"
+            || command == "delete"
+            || command == "update"
+            || command == "list"
+            || command == "count"
+            || command == "average_salary"
+            || command == "highest_lowest",
         command,
     )
 }

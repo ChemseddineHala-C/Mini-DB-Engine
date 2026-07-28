@@ -56,7 +56,7 @@ pub fn delete_employee(id: i32, employees: &mut Vec<Employee>) {
 }
 
 // List employee with filter (by id, name, department) ... you can add for salary and age
-pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
+fn list_with_filter(employees: Vec<Employee>, type_search: Search) -> Vec<Employee> {
     match type_search {
         Search::Age(operator, value) => match operator.as_str() {
             "=" => {
@@ -65,7 +65,7 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                     .filter(|x| x.age == value)
                     .cloned()
                     .collect::<Vec<Employee>>();
-                list_all(&result);
+                result
             }
             ">" => {
                 let result = employees
@@ -73,7 +73,7 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                     .filter(|x| x.age > value)
                     .cloned()
                     .collect::<Vec<Employee>>();
-                list_all(&result);
+                result
             }
             "<" => {
                 let result = employees
@@ -81,7 +81,7 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                     .filter(|x| x.age < value)
                     .cloned()
                     .collect::<Vec<Employee>>();
-                list_all(&result);
+                result
             }
             ">=" => {
                 let result = employees
@@ -89,7 +89,7 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                     .filter(|x| x.age >= value)
                     .cloned()
                     .collect::<Vec<Employee>>();
-                list_all(&result);
+                result
             }
             "<=" => {
                 let result = employees
@@ -97,11 +97,9 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                     .filter(|x| x.age <= value)
                     .cloned()
                     .collect::<Vec<Employee>>();
-                list_all(&result);
+                result
             }
-            _ => {
-                println!("Invalid operator");
-            }
+            _ => employees,
         },
         Search::Salary(operator, value) => match operator.as_str() {
             "=" => {
@@ -110,7 +108,7 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                     .filter(|x| x.salary == value)
                     .cloned()
                     .collect::<Vec<Employee>>();
-                list_all(&result);
+                result
             }
             ">" => {
                 let result = employees
@@ -118,7 +116,7 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                     .filter(|x| x.salary > value)
                     .cloned()
                     .collect::<Vec<Employee>>();
-                list_all(&result);
+                result
             }
             "<" => {
                 let result = employees
@@ -126,7 +124,7 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                     .filter(|x| x.salary < value)
                     .cloned()
                     .collect::<Vec<Employee>>();
-                list_all(&result);
+                result
             }
             ">=" => {
                 let result = employees
@@ -134,7 +132,7 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                     .filter(|x| x.salary >= value)
                     .cloned()
                     .collect::<Vec<Employee>>();
-                list_all(&result);
+                result
             }
             "<=" => {
                 let result = employees
@@ -142,11 +140,9 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                     .filter(|x| x.salary <= value)
                     .cloned()
                     .collect::<Vec<Employee>>();
-                list_all(&result);
+                result
             }
-            _ => {
-                println!("Invalid operator");
-            }
+            _ => employees,
         },
         Search::Id(id) => {
             let result = employees
@@ -154,7 +150,7 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                 .filter(|x| x.id == id)
                 .cloned()
                 .collect::<Vec<Employee>>();
-            list_all(&result);
+            result
         }
         Search::Name(name) => {
             let result = employees
@@ -162,7 +158,7 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                 .filter(|x| x.name == name)
                 .cloned()
                 .collect::<Vec<Employee>>();
-            list_all(&result);
+            result
         }
         Search::Department(department) => {
             let result = employees
@@ -170,17 +166,23 @@ pub fn list_with_filter(employees: &Vec<Employee>, type_search: Search) {
                 .filter(|x| x.department == department)
                 .cloned()
                 .collect::<Vec<Employee>>();
-            list_all(&result);
+            result
         }
-        Search::None => {
-            let result = employees.iter().cloned().collect::<Vec<Employee>>();
-            list_all(&result);
-        }
+        Search::None => employees,
     }
 }
 
 //
-fn list_all(employees: &Vec<Employee>) {
+pub fn filters(set_filer: Vec<Search>, employees: Vec<Employee>) -> Vec<Employee> {
+    let mut result = employees;
+    for element in set_filer {
+        result = list_with_filter(result, element);
+    }
+    result
+}
+
+//
+pub fn list_all(employees: &Vec<Employee>) {
     println!(" ________________________________________________________________________ ");
     println!(
         "|{:^5}|{:^30}|{:^5}|{:^20}|{:^8}|",

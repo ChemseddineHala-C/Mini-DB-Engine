@@ -1,2 +1,3 @@
 00001,            tawfik            ,17,      science       ,8000.00 
 00002,         chemseddine          ,20,        math        ,9500.25 
+00003,         chemseddine          ,19,        math        ,9500.25 

@@ -13,7 +13,7 @@ mod statistic;
 mod storage;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut employees = load_db()?;
-    let command = "list employees ,,,<=|20,";
+    let command = "highest_lowest employees";
     execute_command(command, &mut employees);
     let _ = save_db(employees);
 

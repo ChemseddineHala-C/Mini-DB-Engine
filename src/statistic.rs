@@ -16,8 +16,8 @@ pub fn average_salary(employees: &Vec<Employee>) -> f64 {
 pub fn highest_lowest(employees: &mut Vec<Employee>) -> (Option<f64>, Option<f64>) {
     employees.sort_by_key(|x| OrderedFloat(x.salary));
     (
-        if let Some(highest) = employees.get(0) {
-            Some(highest.salary)
+        if let Some(lowest) = employees.get(0) {
+            Some(lowest.salary)
         } else {
             None
         },

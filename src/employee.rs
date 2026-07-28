@@ -38,6 +38,9 @@ pub enum Command {
     Insert(String, u8, String, f64),
     Update(i32, Option<String>, Option<u8>, Option<String>, Option<f64>),
     Delete(i32),
-    List(Search, SortBy, SortedType),
+    List(Vec<Search>, SortBy, SortedType),
+    Count,
+    Average,
+    HighestLowestSalary,
     None,
 }
