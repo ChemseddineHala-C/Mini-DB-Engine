@@ -16,9 +16,10 @@ pub enum Search {
     Department(String),
     Age(String, u8),
     Salary(String, f64),
-    None,
+    All,
 }
 
+// Enum for sort types
 pub enum SortBy {
     Id,
     Name,
@@ -28,12 +29,14 @@ pub enum SortBy {
     None,
 }
 
+// Enum for sorted types
 pub enum SortedType {
     Ascending,
     Descending,
     None,
 }
 
+// Enum for commands
 pub enum Command {
     Insert(String, u8, String, f64),
     Update(i32, Option<String>, Option<u8>, Option<String>, Option<f64>),

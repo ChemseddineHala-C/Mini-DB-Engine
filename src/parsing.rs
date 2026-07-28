@@ -1,5 +1,6 @@
 use crate::employee::*;
 
+// Parses the arguments for the given command
 fn parsing(args: Vec<&str>, command: &str) -> Command {
     match command {
         "insert" => {
@@ -10,11 +11,9 @@ fn parsing(args: Vec<&str>, command: &str) -> Command {
                     let salary: f64 = values[3].trim().parse().expect("Parsing failed");
                     Command::Insert(values[0].to_string(), age, values[2].to_string(), salary)
                 } else {
-                    println!("Error..............");
                     Command::None
                 }
             } else {
-                println!("Error..............");
                 Command::None
             }
         }
@@ -126,6 +125,7 @@ fn parsing(args: Vec<&str>, command: &str) -> Command {
     }
 }
 
+// Fetches the command from the given vector of arguments
 pub fn fetch_command(command: Vec<&str>) -> Command {
     if command.len() >= 2 {
         let tmp_command = &command;

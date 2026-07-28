@@ -1,21 +1,12 @@
-use crate::{
-    // cruds::{add_employee, delete_employee, is_sorted, list_with_filter, update_employee},
-    db_query::execute_command,
-    // employee::Search,
-    // statistic::{average_salary, count_employees, highest_lowest},
-    storage::{load_db, save_db},
-};
+use crate::interface::interface_pro;
 mod cruds;
 mod db_query;
 mod employee;
+mod interface;
 mod parsing;
 mod statistic;
 mod storage;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let mut employees = load_db()?;
-    let command = "highest_lowest employees";
-    execute_command(command, &mut employees);
-    let _ = save_db(employees);
-
+    let _ = interface_pro();
     Ok(())
 }

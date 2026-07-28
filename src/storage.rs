@@ -1,7 +1,8 @@
 use crate::employee::*;
-use std::fs::{File, OpenOptions};
+use std::fs::File;
 use std::io::{BufRead, BufReader, BufWriter, Write};
 
+// Saves the database to the file
 pub fn save_db(employees: Vec<Employee>) -> std::io::Result<()> {
     let file = File::create("employees.txt")?;
     let mut writer = BufWriter::new(file);
@@ -19,12 +20,9 @@ pub fn save_db(employees: Vec<Employee>) -> std::io::Result<()> {
     Ok(())
 }
 
+// Loads the database from the file
 pub fn load_db() -> std::io::Result<Vec<Employee>> {
-    let file = OpenOptions::new()
-        .read(true)
-        .create(true)
-        .write(true)
-        .open("employees.txt")?;
+    let file = File::open("employees.txt")?;
     let reader = BufReader::new(file);
 
     let mut employees: Vec<Employee> = Vec::new();
@@ -33,11 +31,29 @@ pub fn load_db() -> std::io::Result<Vec<Employee>> {
         let line = line?;
         let buffer: Vec<&str> = line.trim().split(',').collect();
         if buffer.len() == 5 {
-            let id: i32 = buffer[0].parse().expect("Parsing failed");
+            let id: i32 = match buffer[0].trim().parse() {
+                Ok(value) => value,
+                Err(_) => {
+                    eprintln!("Skipping malformed row: {line}");
+                    continue;
+                }
+            };
             let name = buffer[1].trim().to_string();
-            let age: u8 = buffer[2].parse().expect("Parsing failed");
+            let age: u8 = match buffer[2].trim().parse() {
+                Ok(value) => value,
+                Err(_) => {
+                    eprintln!("Skipping malformed row: {line}");
+                    continue;
+                }
+            };
             let department = buffer[3].trim().to_string();
-            let salary: f64 = buffer[4].parse().expect("Parsing failed");
+            let salary: f64 = match buffer[4].trim().parse() {
+                Ok(value) => value,
+                Err(_) => {
+                    eprintln!("Skipping malformed row: {line}");
+                    continue;
+                }
+            };
             employees.push(Employee {
                 id,
                 name,

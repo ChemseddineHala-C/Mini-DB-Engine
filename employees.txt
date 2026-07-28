@@ -1,3 +1,4 @@
 00001,            tawfik            ,17,      science       ,8000.00 
-00002,         chemseddine          ,20,        math        ,9500.25 
-00003,         chemseddine          ,19,        math        ,9500.25 
+00002,         chemseddine          ,20,        math        , 950.00 
+00004,            ayoub             ,22,        isi         ,6005.50 
+00005,            djaber            ,23,         ai         ,9900.00 

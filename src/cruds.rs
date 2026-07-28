@@ -9,15 +9,21 @@ pub fn add_employee(
     department: String,
     salary: f64,
 ) {
-    let new_id: i32 = (employees.len() as i32) + 1;
-    let new_employee: Employee = Employee {
-        id: new_id,
-        name,
-        age,
-        salary,
-        department,
-    };
-    employees.push(new_employee);
+    if let Some(_) = employees.iter().find(|x| {
+        x.name == name && x.age == age && x.department == department && x.salary == salary
+    }) {
+        println!("====> Employee already exists");
+    } else {
+        let new_id: i32 = (employees.len() as i32) + 1;
+        let new_employee: Employee = Employee {
+            id: new_id,
+            name,
+            age,
+            salary,
+            department,
+        };
+        employees.push(new_employee);
+    }
 }
 
 // Update an employee's information
@@ -168,11 +174,11 @@ fn list_with_filter(employees: Vec<Employee>, type_search: Search) -> Vec<Employ
                 .collect::<Vec<Employee>>();
             result
         }
-        Search::None => employees,
+        Search::All => employees,
     }
 }
 
-//
+// Filters the employees by the given search criteria
 pub fn filters(set_filer: Vec<Search>, employees: Vec<Employee>) -> Vec<Employee> {
     let mut result = employees;
     for element in set_filer {
@@ -181,8 +187,9 @@ pub fn filters(set_filer: Vec<Search>, employees: Vec<Employee>) -> Vec<Employee
     result
 }
 
-//
+// Prints all employees to the console
 pub fn list_all(employees: &Vec<Employee>) {
+    print!("");
     println!(" ________________________________________________________________________ ");
     println!(
         "|{:^5}|{:^30}|{:^5}|{:^20}|{:^8}|",
@@ -204,8 +211,10 @@ pub fn list_all(employees: &Vec<Employee>) {
         println!("|     |                              |     |                    |        |");
         println!("|_____|______________________________|_____|____________________|________|");
     }
+    println!("");
 }
 
+// Sorts the employees by the given sort criteria
 pub fn is_sorted(
     mut employees: Vec<Employee>,
     sort_1: SortBy,
@@ -291,7 +300,7 @@ pub fn is_sorted(
     }
 }
 
-// find index
+// find index by id
 fn find_index_by_id(employees: &Vec<Employee>, target: i32) -> Option<usize> {
     employees.iter().position(|x| x.id == target)
 }

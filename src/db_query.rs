@@ -3,6 +3,7 @@ use crate::employee::*;
 use crate::parsing::*;
 use crate::statistic::*;
 
+// Executes the given command on the employees vector
 pub fn execute_command(command: &str, employees: &mut Vec<Employee>) {
     let mut employees_tmp = employees.clone();
     let command_tmp: Vec<&str> = command.trim().split(" ").collect();
@@ -25,11 +26,9 @@ pub fn execute_command(command: &str, employees: &mut Vec<Employee>) {
         ),
         Command::Average => println!("====> Salary's average: {:.2}", average_salary(employees)),
         Command::HighestLowestSalary => {
-            if let result = highest_lowest(&mut employees_tmp) {
-                if let (Some(l), Some(h)) = result {
-                    println!("====> The highest salary : {}", h);
-                    println!("====> The lowest salary  : {}", l);
-                }
+            if let (Some(l), Some(h)) = highest_lowest(&mut employees_tmp) {
+                println!("====> The highest salary : {}", h);
+                println!("====> The lowest salary  : {}", l);
             }
         }
         Command::None => println!("Command not found ..."),
