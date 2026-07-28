@@ -98,8 +98,16 @@ fn list_all(employees: &Vec<Employee>) {
     for employee in employees.iter() {
         println!(
             "|{:05}|{:^30}|{:^5}|{:^20}|{:^8}|",
-            employee.id, employee.name, employee.age, employee.department, employee.salary
+            employee.id,
+            employee.name.to_uppercase(),
+            employee.age,
+            employee.department.to_uppercase(),
+            employee.salary
         );
+        println!("|_____|______________________________|_____|____________________|________|");
+    }
+    if employees.is_empty() {
+        println!("|     |                              |     |                    |        |");
         println!("|_____|______________________________|_____|____________________|________|");
     }
 }

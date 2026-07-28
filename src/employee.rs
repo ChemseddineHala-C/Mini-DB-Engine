@@ -14,6 +14,8 @@ pub enum Search {
     Id(i32),
     Name(String),
     Department(String),
+    // Age(Cmp<u8>),
+    // Salary(Cmp<f64>),
     None,
 }
 
@@ -29,5 +31,19 @@ pub enum SortBy {
 pub enum SortedType {
     Ascending,
     Descending,
+    None,
+}
+
+pub enum Command {
+    Insert(String, u8, String, f64),
+    Update(
+        usize,
+        Option<String>,
+        Option<u8>,
+        Option<String>,
+        Option<f64>,
+    ),
+    Delete(usize),
+    List(Search, SortBy, SortedType),
     None,
 }
